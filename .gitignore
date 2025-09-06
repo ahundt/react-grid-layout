@@ -5,6 +5,11 @@ dist/*
 !dist/*.html
 npm-debug.log
 build/
+# Ignore TypeScript build artifacts
+lib/*.js
+lib/*.d.ts
+lib/components/*.js 
+lib/components/*.d.ts
 .idea
 coverage/
 # Ignore built example files
