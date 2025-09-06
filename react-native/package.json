@@ -1,0 +1,84 @@
+{
+  "name": "react-grid-layout-native",
+  "version": "2.0.0",
+  "description": "React Grid Layout with React Native backend support",
+  "main": "lib/index.js",
+  "react-native": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "react-native": "./lib/index.js",
+      "default": "./lib/index.js"
+    },
+    "./native": "./lib/native/ReactGridLayoutNative.js",
+    "./web": "./lib/web/ReactGridLayoutWeb.js"
+  },
+  "scripts": {
+    "test": "jest --config=jest.isolated.config.js",
+    "test:core": "node test/core-math-validation.js",
+    "test:integration": "jest test/integration/",
+    "test:watch": "jest --config=jest.isolated.config.js --watch", 
+    "build": "tsc --project tsconfig.isolated.json",
+    "build:watch": "tsc --project tsconfig.isolated.json --watch",
+    "dev": "npm run build:watch",
+    "lint": "eslint src/**/*.ts src/**/*.tsx",
+    "validate": "npm run build && npm run test:core",
+    "prepublishOnly": "npm run validate"
+  },
+  "dependencies": {
+    "fast-equals": "^4.0.3",
+    "react": "^18.0.0",
+    "react-native": "^0.74.0",
+    "react-native-gesture-handler": "^2.17.1",
+    "react-native-reanimated": "^4.0.0",
+    "react-native-worklets": ">=0.5.0"
+  },
+  "peerDependencies": {
+    "react-native-worklets": ">=0.5.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.0",
+    "@types/react": "^18.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "jest": "^29.5.0",
+    "ts-jest": "^29.1.0",
+    "typescript": "^5.0.0"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "roots": [
+      "<rootDir>/src"
+    ],
+    "testMatch": [
+      "**/test/spec/responsive-utils-test.js",
+      "**/test/spec/mathematical-core-test.js",
+      "**/test/spec/react-grid-layout-compatibility.js"
+    ],
+    "transform": {
+      "^.+\\.(ts|js)$": "ts-jest"
+    },
+    "collectCoverageFrom": [
+      "src/**/*.ts",
+      "!src/**/*.d.ts",
+      "!src/**/__tests__/**"
+    ]
+  },
+  "keywords": [
+    "react",
+    "react-native",
+    "grid",
+    "layout",
+    "drag-and-drop",
+    "mobile",
+    "cross-platform"
+  ],
+  "author": "React Grid Layout Contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/react-grid-layout/react-grid-layout.git"
+  }
+}
